@@ -1,9 +1,10 @@
 # Working with Web Services
 If you want to create a web application that sends requests to and receives responses from a web service, you must be aware of the origin of the web service that hosts the web application as well as the origin of the target web service.
+<!-- add more context here for newer user -->
 
 ## Parts of a server origin
 For example, a web application hosted at http://localhost:8080/Demo/MyExample.html has the origin http://localhost:8080. A server origin contains three parts:
-
+<!-- change table into a graphic, maybe use table as alt text -->
 | Part | Definition | Example|
 | --- | --- | --- |
 | Scheme | Protocol the web service uses. | http:// |
@@ -11,7 +12,7 @@ For example, a web application hosted at http://localhost:8080/Demo/MyExample.ht
 | Port | TCP port of the web service. If you don't specify a port, the web service uses the default port. | 8080 |
 
 ## Finding the server origin
-<!-- content gap -->
+<!-- content gap, find examples -->
 
 ## Types of origin requests
 Once you know the origin of the host web service and the target web service, determine whether requests from the web application to the target web service will be same-origin requests or cross-origin requests. If both origins are identical, requests from the web application to the web service are same-origin requests. If there is any difference between the two origins, requests from the web application to the web service are cross-origin requests.
@@ -20,6 +21,7 @@ Browsers running web applications do not impose restrictions on same-origin requ
 
 > **Note**
 > WebVIs that execute in the development environment are hosted using an embedded web service with an origin of http://localhost:_<port>_. The port is assigned by your operating system based on availability and varies between instances of the development environment. Other web services do not share the origin of a WebVI executing in the development environment. Any HTTP request made by a WebVI executing in the development environment that does not target a user resource is considered a cross-origin request and is subject to the CORS mechanism.
+<!-- edit to make this a bit easier to understand -->
 
 ## Cross-Origin HTTP Requests
 Cross-origin HTTP requests, either simple or non-simple, determine whether the browser asks the target web service before sending a request.
@@ -32,15 +34,18 @@ _Simple requests_ are cross-origin HTTP requests that do not require prior appro
   * `application/x-www-form-urlencoded`
   * `multipart/form-data`
   * `text/plain`
+<!-- add example of simple request -->
 
 ### Non-simple requests
 _Non-simple requests_ are cross-origin HTTP requests that must get approval from the target web service to send the actual HTTP request. The web browser sends a CORS _preflight request_ to the target web service to ask for approval. The response to the CORS preflight request determines if the web browser can proceed to send the actual HTTP request. A cross-origin HTTP request executes as a non-simple request if it violates any of the criteria for a simple request.
+<!-- add example -->
 
 ### Credentialed requests
 CORS also enables _credentialed requests_. Credentialed requests may use HTTP cookies and HTTP Authentication headers, or allow TLS client certificates. By default, browsers do not include credentials with a cross-origin HTTP request. However, you can use the Configure CORS node in a WebVI to include credentials with a cross-origin request. The Configure CORS node has no effect on same-origin HTTP requests.
+<!-- add example -->
 
 ## Enabling CORS for a Web Service
-To incorporate resources from a different origin into your web application, configure CORS for the server hosting those resources.
+To incorporate resources from a different origin into your web application, configure CORS for the server hosting those resources. <!-- fix this intro to use similar terms as other sections and to tell users what they need to know before starting -->
 
 1. Refer to the web service documentation or contact the web service administrator to verify if the web service allows cross-origin requests using CORS.
 > **Note**
@@ -59,3 +64,4 @@ Refer to the [Mozilla Developer Network documentation on HTTP access control](ht
 * Handling headers for browser caches
 * Accepting additional request headers from a browser
 * Allowing the browser to have access to additional response headers
+<!-- try to figure out how to better include the advanced CORS configuration info -->
