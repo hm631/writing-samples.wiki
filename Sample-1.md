@@ -1,6 +1,8 @@
 # Working with Web Services
-If you want to create a web application that sends requests to and receives responses from a web service, you must be aware of the origin of the web service that hosts the web application as well as the origin of the target web service.
-<!-- add more context here for newer user -->
+When you create a web application, you can access data from a web service in addition to hosting your application on a web service. For example, you may want to use a database or access external files from your application. The web service hosting your web application sends requests to the web service you’re trying to access, and that web service sends responses back. The web service you're trying to access is also known as the target web service.
+
+While you’re developing the application, you need to know the origin of the web service hosting your web application as well as the origin of the target web service.
+<!-- first draft of section complete -->
 
 ## Parts of a server origin
 For example, a web application hosted at http://localhost:8080/Demo/MyExample.html has the origin http://localhost:8080. A server origin contains three parts:
