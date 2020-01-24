@@ -6,15 +6,17 @@ While you’re developing the application, you need to know the origin of the we
 
 ## Parts of a server origin
 For example, a web application hosted at http://localhost:8080/Demo/MyExample.html has the origin http://localhost:8080. A server origin contains three parts:
-<!-- change table into a graphic, maybe use table as alt text -->
+
+![Visual defining a server origin's three parts; described in the following table.](https://github.com/hm631/writing-samples/blob/master/origin.png)
+
 | Part | Definition | Example|
 | --- | --- | --- |
-| Scheme | Protocol the web service uses. | http:// |
-| Host | Domain name or IP address of the service. | localhost|
-| Port | TCP port of the web service. If you don't specify a port, the web service uses the default port. | 8080 |
+| Scheme | Protocol the web service uses. | http://, https://, ftp:// |
+| Host | Domain name or IP address of the service. | localhost, github.com, 216.3. 128.12 |
+| Port | TCP port of the web service. If you don't specify a port, the web service uses the default port. | :8080, :80, :81 |
 
-## Finding the server origin
-<!-- content gap, find examples -->
+> **Note**
+> The server origin does not include the path after the port.
 
 ## Types of origin requests
 Once you know the origin of the host web service and the target web service, determine whether requests from the web application to the target web service will be same-origin requests or cross-origin requests. If both origins are identical, requests from the web application to the web service are same-origin requests. If there is any difference between the two origins, requests from the web application to the web service are cross-origin requests.
